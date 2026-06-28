@@ -1,0 +1,46 @@
+exchange_id: binance
+symbol: ETH/USDT
+timeframe: 4h
+mode: paper              # backtest | paper | live
+
+# Risk parametreleri — scalping için sıkı ve küçük
+quote_per_trade: 100.0   # her işlemde kullanılacak USDT miktarı
+max_open_positions: 1    # tek pozisyon — ardışık doldurma yok
+stop_loss_pct: 2.0       # % — 4h için geniş stop
+take_profit_pct: 5.0     # % — 4h'de hedef ulaşılabilir, 2.5:1 R:R
+max_daily_loss: 5.0      # USDT — ~16 arka arkaya zarar = dur
+
+# Döngü
+poll_seconds: 30         # 5m mum + 30s kontrol = anında tepki
+
+# Testnet
+use_testnet: false
+
+# Strateji seçimi: sma_cross | bollinger_rsi
+strategy: bollinger_rsi
+sma_fast: 10
+sma_slow: 30
+
+# Bollinger + RSI parametreleri
+bb_window: 20
+bb_dev: 2.0
+rsi_period: 14
+rsi_oversold: 40
+rsi_overbought: 80       # 70'den 80'e: TP'ye önce ulaşsın diye
+trend_sma: 50            # 4h için daha kısa trend filtresi
+
+# EMA Pullback parametreleri
+ep_ema_fast: 20          # pullback hedefi EMA
+ep_ema_mid: 50           # stop referansı
+ep_ema_trend: 100        # makro trend filtresi
+ep_rsi_low: 35           # BUY için min RSI (sağlıklı pullback)
+ep_rsi_high: 60          # BUY için max RSI (henüz aşırı alım değil)
+ep_rsi_exit: 70          # çıkış RSI eşiği
+ep_pullback_pct: 1.5     # EMA20'ye max uzaklık (%)
+
+# EMA Scalp parametreleri (5m momentum scalping)
+ema_fast: 9
+ema_slow: 21
+ema_trend: 100           # trend filtresi: fiyat bu EMA üstündeyse long al
+rsi_min: 52.0            # BUY için minimum RSI
+rsi_exit: 75.0           # RSI bu değeri geçerse kâr al

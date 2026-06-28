@@ -1,0 +1,30 @@
+# Gizli bilgiler — ASLA commit etme
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Sanal ortam
+venv/
+.venv/
+env/
+
+# Araç cache'leri
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Bot çıktıları — repo'ya girmemeli
+data/
+logs/
+*.log
+*.db
+*.sqlite
+state.json
