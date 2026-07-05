@@ -1,14 +1,14 @@
 exchange_id: binance
 symbol: ETH/USDT
-timeframe: 4h
+timeframe: 1h
 mode: paper              # backtest | paper | live
 
-# Risk parametreleri — scalping için sıkı ve küçük
-quote_per_trade: 100.0   # her işlemde kullanılacak USDT miktarı
-max_open_positions: 1    # tek pozisyon — ardışık doldurma yok
-stop_loss_pct: 2.0       # % — 4h için geniş stop
-take_profit_pct: 5.0     # % — 4h'de hedef ulaşılabilir, 2.5:1 R:R
-max_daily_loss: 5.0      # USDT — ~16 arka arkaya zarar = dur
+# Risk parametreleri
+quote_per_trade: 100.0
+max_open_positions: 1
+stop_loss_pct: 1.5
+take_profit_pct: 2.5     # 1.67:1 R:R
+max_daily_loss: 5.0
 
 # Döngü
 poll_seconds: 30         # 5m mum + 30s kontrol = anında tepki
@@ -25,9 +25,9 @@ sma_slow: 30
 bb_window: 20
 bb_dev: 2.0
 rsi_period: 14
-rsi_oversold: 40
-rsi_overbought: 80       # 70'den 80'e: TP'ye önce ulaşsın diye
-trend_sma: 50            # 4h için daha kısa trend filtresi
+rsi_oversold: 35         # 1h için biraz daha geniş
+rsi_overbought: 75
+trend_sma: 100           # 1h 100 SMA trend filtresi
 
 # EMA Pullback parametreleri
 ep_ema_fast: 20          # pullback hedefi EMA
